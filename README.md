@@ -19,7 +19,18 @@ node dist/main.js
 
 ## Critical Thinking
 
-1. **Type safety:** TypeScript checks the types I use. For example, passing `"80"` as a price causes an error because the constructor expects a number.
-2. **Inheritance:** I put the SKU, name, price, and shared display logic in `Product`. Both product classes reuse that code and add their own details and tax rules.
-3. **Encapsulation:** I used `public` for methods other files can call, `protected` so subclasses can access the price, and `private` to keep the raw weight and file size inside their classes. Getters return those values in a readable format.
-4. **Polymorphism:** I could add a `SubscriptionProduct` that extends `Product` and defines its own tax calculation. The same inventory loop would work with it because it calls `getPriceWithTax()` on each product.
+### 1. How does TypeScript enforce type safety in this object-oriented program?
+
+TypeScript checks the types I use. For example, passing `"80"` as a price causes an error because the constructor expects a number.
+
+### 2. How did inheritance reduce code duplication for `PhysicalProduct` and `DigitalProduct`?
+
+I put the SKU, name, price, and shared display logic in `Product`. Both product classes reuse that code and add their own details and tax rules.
+
+### 3. What are the benefits of using encapsulation and access modifiers (`public`, `private`, `protected`) in this context?
+
+I used `public` for methods other files can call, `protected` so subclasses can access the price, and `private` to keep the raw weight and file size inside their classes. Getters return those values in a readable format.
+
+### 4. If you had to add a new type of product (e.g., a `SubscriptionProduct`), how would polymorphism make this extension straightforward?
+
+I could add a `SubscriptionProduct` that extends `Product` and defines its own tax calculation. The same inventory loop would work with it because it calls `getPriceWithTax()` on each product.
